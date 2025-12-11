@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Registration - Mes Medical</title>
+    <style>
+        body { 
+            background-color: lightblue; 
+            font-family: Arial, sans-serif;
+            color: darkblue;
+            margin: 0;
+            padding: 0;
+            padding-top: 120px;
+            padding-bottom: 100px;
+        }
+
+        .header { 
+            background-color: blue; 
+            color: white; 
+            padding: 15px; 
+            text-align: center;
+            border-radius: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .welcome-message {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 28px;
+            margin: 10px 0;
+            font-family: Georgia, serif;
+        }
+
+        .main-content {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: darkblue;
+            text-align: center;
+            font-family: Georgia, serif;
+        }
+
+        .logo { 
+            background-color: red; 
+            width: 25px; 
+            height: 25px; 
+            display: inline-block;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .footer { 
+            background-color: gray; 
+            color: white; 
+            padding: 15px; 
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+        }
+
+        .footer button {
+            background-color: darkblue;
+            color: white;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .iframe-container {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border: 2px solid blue;
+            border-radius: 8px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 8px;
+            vertical-align: top;
+        }
+
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"], 
+        input[type="tel"],
+        input[type="date"],
+        select, 
+        textarea {
+            padding: 8px;
+            border: 2px solid lightgray;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        input[type="text"]:focus, 
+        input[type="email"]:focus, 
+        input[type="password"]:focus, 
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus, 
+        textarea:focus {
+            border-color: blue;
+            outline: none;
+        }
+
+        input[type="checkbox"], 
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        input[type="range"] {
+            width: 200px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        button[type="reset"] {
+            background-color: red;
+            color: white;
+        }
+
+        button[type="button"]:not([type="reset"]) {
+            background-color: green;
+            color: white;
+        }
+
+        button:disabled {
+            background-color: gray;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        button:hover:not(:disabled) {
+            opacity: 0.8;
+        }
+
+        .error-message {
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .remember-me-section {
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid #ffc107;
+            border-radius: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border: 2px solid blue;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 700px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            color: darkblue;
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid blue;
+        }
+
+        .modal-body {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .modal-body table {
+            width: 100%;
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .modal-body td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        .modal-body td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+
+        .modal-footer {
+            text-align: center;
+            padding-top: 15px;
+        }
+
+        .error-highlight {
+            color: red;
+            font-weight: bold;
+        }
+
+        .loading {
+            color: gray;
+            font-style: italic;
+        }
+
+        .progress-container {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 1px solid blue;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: green;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 14px;
+            color: darkblue;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: blue;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .char-counter {
+            font-size: 11px;
+            color: gray;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo"></div>
+        <h1>Mes Medical</h1>
+        <div id="welcomeSection" class="welcome-message"></div>
+        Today is: <span id="date"></span>
+    </div>
+
+    <div class="main-content">
+        <h2>Patient Registration Form</h2>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Form Completion: 0%</div>
+        </div>
+        
+        <div class="iframe-container">
+            <h3>Health Resources & Patient Information</h3>
+            <iframe id="healthFrame" title="Health Information" src="health-info.html"></iframe>
+            <p style="font-size: 12px; color: gray;">Important health information and resources</p>
+        </div>
+
+        <form id="patientForm">
+            <table>
+                <tr>
+                    <td>First Name:*</td>
+                    <td>
+                        <input type="text" id="firstName" 
+                            oninput="validateFirstName(); updateProgress()" 
+                            onblur="validateFirstName()" required maxlength="30">
+                        <span class="char-counter" id="firstNameCounter">0/30</span>
+                        <span id="firstNameError" class="error-message"></span>
+                    </td>
+                    <td>M.I.:</td>
+                    <td>
+                        <input type="text" id="middleInitial" maxlength="1"
+                            oninput="validateMiddleInitial(); updateProgress()" 
+                            onblur="validateMiddleInitial()">
+                        <span id="middleInitialError" class="error-message"></span>
+                    </td>
+                    <td>Last Name:*</td>
+                    <td>
+                        <input type="text" id="lastName"
+                            oninput="validateLastName(); updateProgress()" 
+                            onblur="validateLastName()" required maxlength="30">
+                        <span class="char-counter" id="lastNameCounter">0/30</span>
+                        <span id="lastNameError" class="error-message"></span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Date of Birth:*</td>
+                    <td colspan="5">
+                        <input type="date" id="dob" 
+                            onchange="validateDOB(); updateProgress()" 
+                            onblur="validateDOB()" required>
+                        <span id="dobError" class="error-message"></span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Email:*</td>
+                    <td colspan="5">
+                        <input type="email" id="email" 
+                            oninput="validateEmail(); updateProgress()" 
+                            onblur="validateEmail()" required>
+                        <span id="emailError" class="error-message"></span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Phone:*</td>
+                    <td colspan="5">
+                        <input type="tel" id="phone" placeholder="000-000-0000"
+                            oninput="formatPhone(); updateProgress()" 
+                            onblur="validatePhone()" required>
+                        <span id="phoneError" class="error-message"></span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Zip:*</td>
+                    <td colspan="5">
+                        <input type="text" id="zip"
+                            oninput="formatZip(); updateProgress()" 
+                            onblur="lookupZipCode()" required>
+                        <span id="zipError" class="error-message"></span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>City:*</td>
+                    <td>
+                        <input type="text" id="city" readonly
+                            style="background-color: #f0f0f0;">
+                        <span id="cityError" class="error-message"></span>
+                    </td>
+                    <td>State:*</td>
+                    <td>
+                        <select id="state" disabled
+                            style="background-color: #f0f0f0;">
+                            <option value="">Auto-filled from ZIP</option>
+                        </select>
+                        <span id="stateError" class="error-message"></span>
+                    </td>
+                    <td colspan="2">
+                        <small style="color: gray;">City and State auto-filled based on ZIP code</small>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Address 1:*</td>
+                    <td colspan="5">
+                        <input type="text" id="address1"
+                            oninput="validateAddress1(); updateProgress()" 
+                            onblur="validateAddress1()" required maxlength="30">
+                        <span class="char-counter" id="address1Counter">0/30</span>
+                        <span id="address1Error" class="error-message"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Address 2:</td>
+                    <td colspan="5">
+                        <input type="text" id="address2"
+                            oninput="validateAddress2(); updateProgress()" 
+                            onblur="validateAddress2()" maxlength="30">
+                        <span class="char-counter" id="address2Counter">0/30</span>
+                        <span id="address2Error" class="error-message"></span>
+                    </td>
+                </tr>
+            </table>
+
+            <p><strong>Current Symptoms:</strong></p>
+            <textarea id="symptoms" rows="3" cols="50" maxlength="500"
+                placeholder="Describe your symptoms..." oninput="updateSymptomCounter()"></textarea>
+            <span class="char-counter" id="symptomCounter">0/500</span>
+
+            <p><strong>Check all that apply - Have you had:</strong></p>
+            <div id="symptomsCheckboxes">Loading symptoms...</div>
+
+            <p><strong>Gender:</strong></p>
+            <label><input type="radio" name="gender" value="Male" onchange="updateProgress()"> Male</label>
+            <label><input type="radio" name="gender" value="Female" onchange="updateProgress()"> Female</label>
+            <label><input type="radio" name="gender" value="Other" onchange="updateProgress()"> Other</label>
+
+            <p><strong>COVID-19 Vaccinated?</strong></p>
+            <label><input type="radio" name="vaccinated" value="Yes" onchange="updateProgress()"> Yes</label>
+            <label><input type="radio" name="vaccinated" value="No" onchange="updateProgress()"> No</label>
+
+            <p><strong>Have Health Insurance?</strong></p>
+            <label><input type="radio" name="insurance" value="Yes" onchange="updateProgress()"> Yes</label>
+            <label><input type="radio" name="insurance" value="No" onchange="updateProgress()"> No</label>
+
+            <p><strong>Health Level (1-10):</strong> <span id="healthValue">5</span></p>
+            <input type="range" id="healthScale" min="1" max="10" value="5" 
+                oninput="updateHealthValue(this.value)">
+
+            <div class="remember-me-section">
+                <label>
+                    <input type="checkbox" id="rememberMe" checked>
+                    <strong>Remember Me</strong> - Save my information for next visit
+                </label>
+            </div>
+
+            <p>
+                <strong>User ID:*</strong> 
+                <span class="tooltip">ℹ️
+                    <span class="tooltiptext">Must start with a letter, be 5-30 characters, and contain only letters, numbers, dashes, or underscores</span>
+                </span>
+            </p>
+            <input type="text" id="userId"
+                oninput="convertToLowercase(this); updateProgress()" 
+                onblur="checkUserId()" required maxlength="30">
+            <span class="char-counter" id="userIdCounter">0/30</span>
+            <span id="userIdError" class="error-message"></span>
+
+            <p>
+                <strong>Password:*</strong>
+                <span class="tooltip">ℹ️
+                    <span class="tooltiptext">Must be 8+ characters with uppercase, lowercase, number, and special character</span>
+                </span>
+            </p>
+            <input type="password" id="password"
+                oninput="checkPassword(); updateProgress()" 
+                onblur="checkPassword()" required>
+            <button type="button" onclick="togglePassword('password')" style="padding: 5px 10px; font-size: 12px;">Show</button>
+            <span id="passError" class="error-message"></span>
+
+            <p><strong>Re-enter Password:*</strong></p>
+            <input type="password" id="confirmPassword"
+                oninput="checkPasswordMatch(); updateProgress()" 
+                onblur="checkPasswordMatch()" required>
+            <button type="button" onclick="togglePassword('confirmPassword')" style="padding: 5px 10px; font-size: 12px;">Show</button>
+            <span id="confirmError" class="error-message"></span>
+
+            <p>
+                <button type="button" onclick="reviewForm()">REVIEW</button>
+                <button type="reset" onclick="handleClearForm()">CLEAR AND START OVER</button>
+            </p>
+        </form>
+    </div>
+
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                Check Your Entries
+            </div>
+            <div class="modal-body" id="modalReviewContent">
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="modalSubmitBtn" onclick="submitForm()" disabled>SUBMIT</button>
+                <button type="button" onclick="closeModal()">GO BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Mes Medical - 123 Main St, Houston, TX 77001
+        <br>
+        <button onclick="alert('Contact: (713) 555-DOCS\nEmail: info@mesmedical.com')">Contact Us</button>
+    </div>
+
+    <script>
+var fieldErrors = {
+    firstName: true, middleInitial: false, lastName: true, dob: true,
+    email: true, phone: true, address1: true, address2: false,
+    city: true, state: true, zip: true, userId: true,
+    password: true, confirmPassword: true
+};
+
+var formData = {};
+
+function hasErrors() {
+    for (var key in fieldErrors) {
+        if (fieldErrors[key]) return true;
+    }
+    return false;
+}
+
+function updateProgress() {
+    var totalFields = 13;
+    var completedFields = 0;
+    
+    if (!fieldErrors.firstName) completedFields++;
+    if (!fieldErrors.lastName) completedFields++;
+    if (!fieldErrors.dob) completedFields++;
+    if (!fieldErrors.email) completedFields++;
+    if (!fieldErrors.phone) completedFields++;
+    if (!fieldErrors.zip) completedFields++;
+    if (!fieldErrors.city) completedFields++;
+    if (!fieldErrors.state) completedFields++;
+    if (!fieldErrors.address1) completedFields++;
+    if (!fieldErrors.userId) completedFields++;
+    if (!fieldErrors.password) completedFields++;
+    if (!fieldErrors.confirmPassword) completedFields++;
+    if (document.querySelector('input[name="gender"]:checked')) completedFields++;
+    
+    var percentage = Math.round((completedFields / totalFields) * 100);
+    document.getElementById('progressFill').style.width = percentage + '%';
+    document.getElementById('progressText').textContent = 'Form Completion: ' + percentage + '%';
+}
+
+function updateCharCounter(fieldId, counterId, maxLength) {
+    var field = document.getElementById(fieldId);
+    var counter = document.getElementById(counterId);
+    if (field && counter) {
+        counter.textContent = field.value.length + '/' + maxLength;
+    }
+}
+
+function updateSymptomCounter() {
+    var field = document.getElementById('symptoms');
+    var counter = document.getElementById('symptomCounter');
+    counter.textContent = field.value.length + '/500';
+}
+
+function togglePassword(fieldId) {
+    var field = document.getElementById(fieldId);
+    var button = event.target;
+    if (field.type === 'password') {
+        field.type = 'text';
+        button.textContent = 'Hide';
+    } else {
+        field.type = 'password';
+        button.textContent = 'Show';
+    }
+}
+
+function updateHealthValue(value) {
+    document.getElementById('healthValue').textContent = value;
+}
+
+function convertToLowercase(field) {
+    field.value = field.value.toLowerCase();
+    checkUserId();
+    updateCharCounter('userId', 'userIdCounter', 30);
+}
+
+function validateFirstName() {
+    var field = document.getElementById('firstName');
+    var error = document.getElementById('firstNameError');
+    var value = field.value.trim();
+    
+    updateCharCounter('firstName', 'firstNameCounter', 30);
+    
+    if (value.length === 0) {
+        error.textContent = "First name is required";
+        error.style.color = "red";
+        fieldErrors.firstName = true;
+    } else if (value.length > 30) {
+        error.textContent = "Max 30 characters";
+        error.style.color = "red";
+        fieldErrors.firstName = true;
+    } else if (!/^[A-Za-z\-']+$/.test(value)) {
+        error.textContent = "Letters, apostrophes, dashes only";
+        error.style.color = "red";
+        fieldErrors.firstName = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.firstName = false;
+    }
+    checkPassword();
+}
+
+function validateMiddleInitial() {
+    var field = document.getElementById('middleInitial');
+    var error = document.getElementById('middleInitialError');
+    var value = field.value.trim();
+    
+    if (value.length === 0) {
+        error.textContent = "";
+        fieldErrors.middleInitial = false;
+    } else if (!/^[A-Za-z]$/.test(value)) {
+        error.textContent = "One letter only";
+        error.style.color = "red";
+        fieldErrors.middleInitial = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.middleInitial = false;
+    }
+}
+
+function validateLastName() {
+    var field = document.getElementById('lastName');
+    var error = document.getElementById('lastNameError');
+    var value = field.value.trim();
+    
+    updateCharCounter('lastName', 'lastNameCounter', 30);
+    
+    if (value.length === 0) {
+        error.textContent = "Last name is required";
+        error.style.color = "red";
+        fieldErrors.lastName = true;
+    } else if (value.length > 30) {
+        error.textContent = "Max 30 characters";
+        error.style.color = "red";
+        fieldErrors.lastName = true;
+    } else if (!/^[A-Za-z\-'2-5]+$/.test(value)) {
+        error.textContent = "Letters, dashes, apostrophes, numbers 2-5 only";
+        error.style.color = "red";
+        fieldErrors.lastName = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.lastName = false;
+    }
+    checkPassword();
+}
+
+function validateDOB() {
+    var field = document.getElementById('dob');
+    var error = document.getElementById('dobError');
+    var value = field.value;
+    
+    if (!value) {
+        error.textContent = "Date of birth is required";
+        error.style.color = "red";
+        fieldErrors.dob = true;
+    } else {
+        var dobDate = new Date(value);
+        var today = new Date();
+        var maxDate = new Date(today.getFullYear() - 120, today.getMonth(), today.getDate());
+        
+        if (dobDate > today) {
+            error.textContent = "Date cannot be in the future";
+            error.style.color = "red";
+            fieldErrors.dob = true;
+        } else if (dobDate < maxDate) {
+            error.textContent = "Date cannot be more than 120 years ago";
+            error.style.color = "red";
+            fieldErrors.dob = true;
+        } else {
+            error.textContent = "✓";
+            error.style.color = "green";
+            fieldErrors.dob = false;
+        }
+    }
+}
+
+function validateEmail() {
+    var field = document.getElementById('email');
+    var error = document.getElementById('emailError');
+    var value = field.value.trim().toLowerCase();
+    field.value = value;
+    
+    if (value.length === 0) {
+        error.textContent = "Email is required";
+        error.style.color = "red";
+        fieldErrors.email = true;
+    } else if (!/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(value)) {
+        error.textContent = "Invalid email format";
+        error.style.color = "red";
+        fieldErrors.email = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.email = false;
+    }
+}
+
+function formatPhone() {
+    var field = document.getElementById('phone');
+    var value = field.value.replace(/\D/g, '');
+    
+    if (value.length > 10) value = value.substring(0, 10);
+    
+    var formatted = '';
+    if (value.length > 0) {
+        formatted = value.substring(0, 3);
+        if (value.length > 3) formatted += '-' + value.substring(3, 6);
+        if (value.length > 6) formatted += '-' + value.substring(6, 10);
+    }
+    
+    field.value = formatted;
+    validatePhone();
+}
+
+function validatePhone() {
+    var field = document.getElementById('phone');
+    var error = document.getElementById('phoneError');
+    var value = field.value;
+    
+    if (value.length === 0) {
+        error.textContent = "Phone is required";
+        error.style.color = "red";
+        fieldErrors.phone = true;
+    } else if (!/^\d{3}-\d{3}-\d{4}$/.test(value)) {
+        error.textContent = "Format: XXX-XXX-XXXX";
+        error.style.color = "red";
+        fieldErrors.phone = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.phone = false;
+    }
+}
+
+function validateAddress1() {
+    var field = document.getElementById('address1');
+    var error = document.getElementById('address1Error');
+    var value = field.value.trim();
+    
+    updateCharCounter('address1', 'address1Counter', 30);
+    
+    if (value.length === 0) {
+        error.textContent = "Address is required";
+        error.style.color = "red";
+        fieldErrors.address1 = true;
+    } else if (value.length < 2 || value.length > 30) {
+        error.textContent = "2-30 characters";
+        error.style.color = "red";
+        fieldErrors.address1 = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.address1 = false;
+    }
+}
+
+function validateAddress2() {
+    var field = document.getElementById('address2');
+    var error = document.getElementById('address2Error');
+    var value = field.value.trim();
+    
+    updateCharCounter('address2', 'address2Counter', 30);
+    
+    if (value.length === 0) {
+        error.textContent = "";
+        fieldErrors.address2 = false;
+    } else if (value.length < 2 || value.length > 30) {
+        error.textContent = "2-30 characters if entered";
+        error.style.color = "red";
+        fieldErrors.address2 = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.address2 = false;
+    }
+}
+
+function formatZip() {
+    var field = document.getElementById('zip');
+    var value = field.value.replace(/\D/g, '');
+    if (value.length > 5) value = value.substring(0, 5);
+    field.value = value;
+    validateZip();
+}
+
+function validateZip() {
+    var field = document.getElementById('zip');
+    var error = document.getElementById('zipError');
+    
+    if (field.value.length === 0) {
+        error.textContent = "ZIP is required";
+        error.style.color = "red";
+        fieldErrors.zip = true;
+    } else if (!/^\d{5}$/.test(field.value)) {
+        error.textContent = "5 digits required";
+        error.style.color = "red";
+        fieldErrors.zip = true;
+    } else {
+        error.textContent = "✓";
+        error.style.color = "green";
+        fieldErrors.zip = false;
+    }
+}
+
+async function lookupZipCode() {
+    var zipField = document.getElementById('zip');
+    var cityField = document.getElementById('city');
+    var stateField = document.getElementById('state');
+    var cityError = document.getElementById('cityError');
+    var stateError = document.getElementById('stateError');
+    var zip = zipField.value;
+    
+    if (!/^\d{5}$/.test(zip)) {
+        return;
+    }
